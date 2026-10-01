@@ -142,6 +142,10 @@ $intro-transition: intro 0.15s both;
   @extend %page_ids__profile_group_block_columns;
 }
 
+.page_ids__key {
+  user-select: all;
+}
+
 
 html {
   font-size: 13px;
