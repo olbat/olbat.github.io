@@ -49,17 +49,15 @@ permalink: "ids/"
 {% if site.data.identities.pgp %}
 {% for key in site.data.identities.pgp -%}
 <details>
-  <summary>PGP{% if key.type %} ({{key.type}}){% endif %}{% if key.fingerprint %} <a href="https://keys.openpgp.org/vks/v1/by-fingerprint/{{key.fingerprint | replace: ' ', ''}}">{{key.fingerprint}}</a>{% endif %} – <a href="{{key.file | relative_url}}">file</a></summary>
+  <summary>PGP{% if key.type %} ({{key.type}}){% endif %}{% if key.fingerprint %} <a href="https://keys.openpgp.org/vks/v1/by-fingerprint/{{key.fingerprint | replace: ' ', ''}}">{{key.fingerprint}}</a>{% endif %} – <a href="{{key.file | relative_url}}">file</a> <button type="button" class="btn btn--small page_ids__copy" hidden>Copy</button></summary>
   <pre class="page_ids__key">{{key.key}}</pre>
-  <button type="button" class="btn btn--small page_ids__copy" hidden>Copy</button>
 </details>
 {% endfor %}
 {% endif %}
 {% if site.data.identities.ssh %}
 <details>
-  <summary>SSH – <a href="{{site.data.identities.ssh.file | relative_url}}">file</a></summary>
+  <summary>SSH – <a href="{{site.data.identities.ssh.file | relative_url}}">file</a> <button type="button" class="btn btn--small page_ids__copy" hidden>Copy</button></summary>
   <pre class="page_ids__key">{{site.data.identities.ssh.key}}</pre>
-  <button type="button" class="btn btn--small page_ids__copy" hidden>Copy</button>
 </details>
 {% endif %}
 {% endif %}

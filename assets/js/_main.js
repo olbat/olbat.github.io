@@ -19,8 +19,9 @@ document.querySelectorAll('.page__content :is(h1,h2,h3,h4,h5,h6)[id]').forEach(f
 if (navigator.clipboard) {
   document.querySelectorAll('.page_ids__copy').forEach(function(b) {
     b.hidden = false;
-    b.addEventListener('click', function() {
-      navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function() {
+    b.addEventListener('click', function(e) {
+      e.preventDefault(); // don't toggle the parent <details>
+      navigator.clipboard.writeText(b.closest('details').querySelector('.page_ids__key').textContent).then(function() {
         b.textContent = 'Copied';
         setTimeout(function() { b.textContent = 'Copy'; }, 1500);
       });
