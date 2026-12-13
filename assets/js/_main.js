@@ -15,3 +15,15 @@ document.querySelectorAll('.page__content :is(h1,h2,h3,h4,h5,h6)[id]').forEach(f
   a.innerHTML = linkIcon;
   h.appendChild(a);
 });
+
+if (navigator.clipboard) {
+  document.querySelectorAll('.page_ids__copy').forEach(function(b) {
+    b.hidden = false;
+    b.addEventListener('click', function() {
+      navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function() {
+        b.textContent = 'Copied';
+        setTimeout(function() { b.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
+}
